@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog web</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #fafafa;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #1a1a1a;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .post {
+            background: white;
+            margin-bottom: 2rem;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-left: 4px solid #007acc;
+        }
+
+        .post-meta {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .post h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #1a1a1a;
+        }
+
+        .post h2:hover {
+            color: #007acc;
+        }
+
+        .post p {
+            margin-bottom: 1rem;
+        }
+
+        .read-more {
+            color: #007acc;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .read-more:hover {
+            text-decoration: underline;
+        }
+
+        .posts-count {
+            text-align: center;
+            color: #666;
+            margin: 2rem 0;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Our Blog</h1>
+        <p class="subtitle">Simple thoughts, clearly written</p>
+    </header>
+
+    <main>
+        <div class="posts-count" id="postsCount">Loading...</div>
+        
+        <article class="post" data-full="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.">
+            <div class="post-meta">
+                <span>Dec 15, 2024</span>
+                <span>5 min read</span>
+            </div>
+            <h2>Embracing Minimalism</h2>
+            <p>Less is more. In a world filled with noise and distraction, simplicity becomes a superpower. This blog is my attempt to cut through the clutter and focus on what truly matters.</p>
+            <p class="preview" data-full="Full first post content goes here...">The beauty of minimalism lies in its constraints...</p>
+            <a href="#" class="read-more" onclick="toggleFull(this)">Read more</a>
+        </article>
+
+        <article class="post">
+            <div class="post-meta">
+                <span>Dec 10, 2024</span>
+                <span>3 min read</span>
+            </div>
+            <h2>Writing Daily</h2>
+            <p>Consistency beats perfection. I've committed to writing every day, even if it's just a few sentences. The act of writing clarifies thought.</p>
+            <p>The discipline of daily writing...</p>
+            <a href="#" class="read-more" onclick="toggleFull(this)">Read more</a>
+        </article>
+
+        <article class="post">
+            <div class="post-meta">
+                <span>Dec 5, 2024</span>
+                <span>4 min read</span>
+            </div>
+            <h2>Digital Declutter</h2>
+            <p>Our digital lives are cluttered. Too many apps, notifications, and tabs. Here's how I simplified my digital existence.</p>
+            <p>Step 1: Unsubscribe from everything...</p>
+            <a href="#" class="read-more" onclick="toggleFull(this)">Read more</a>
+        </article>
+    </main>
+
+    <script>
+        const posts = document.querySelectorAll('.post');
+        const countEl = document.getElementById('postsCount');
+        
+        countEl.textContent = `${posts.length} posts`;
+
+        function toggleFull(link) {
+            const post = link.closest('.post');
+            const preview = post.querySelector('.preview');
+            
+            if (preview && preview.dataset.full) {
+                if (link.textContent === 'Read more') {
+                    preview.textContent = preview.dataset.full;
+                    link.textContent = 'Read less';
+                } else {
+                    preview.textContent = preview.textContent.split('...')[0] + '...';
+                    link.textContent = 'Read more';
+                }
+            }
+            
+            link.blur();
+            return false;
+        }
+
+        // Smooth scroll for anchor links (if you add any)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
